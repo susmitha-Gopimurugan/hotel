@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickBite - Order Food Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">QuickBite</div>
+    <nav>
+      <button id="loginBtn" class="btn">Login</button>
+      <button id="logoutBtn" class="btn hidden">Logout</button>
+      <button id="cartToggle" class="btn cart-btn">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <div>
+        <h1>Delicious food — delivered fast</h1>
+        <p>Choose from a curated menu and checkout in seconds.</p>
+        <button id="startOrder" class="btn primary">Start Ordering</button>
+      </div>
+    </section>
+
+    <section id="menu" class="menu hidden">
+      <h2>Menu</h2>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section id="orders" class="orders hidden">
+      <h2>Your Orders</h2>
+      <div id="orderList" class="order-list"></div>
+      <div class="checkout-row">
+        <div>Total: <strong id="totalAmount">₹0.00</strong></div>
+        <button id="checkoutBtn" class="btn primary">Checkout</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Login</h3>
+      <form id="authForm">
+        <label>
+          Email
+          <input id="email" type="email" required placeholder="you@example.com">
+        </label>
+        <label>
+          Password
+          <input id="password" type="password" required placeholder="password">
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Submit</button>
+          <button type="button" id="closeModal" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Form Modal -->
+  <div id="orderModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Enter Delivery Details</h3>
+      <form id="orderForm">
+        <label>
+          Name
+          <input type="text" id="orderName" required placeholder="John Doe">
+        </label>
+        <label>
+          Phone
+          <input type="tel" id="orderPhone" required placeholder="9876543210">
+        </label>
+        <label>
+          Address
+          <textarea id="orderAddress" required placeholder="Street, City, State, ZIP"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Place Order</button>
+          <button type="button" id="closeOrderModal" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>© QuickBite - Demo food ordering site • Built with HTML/CSS/JS</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
